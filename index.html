@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>PdP Individu Guru</title>
+<meta name="claude:search" content="Laman web portfolio PdP Individu Guru dalam Bahasa Melayu. Karusel kad 3D yang boleh diseret untuk DSKP, RPT, RPH, jadual, senarai kelas, hasil kerja murid dan pentaksiran, dengan pautan Google Drive. Gaya liquid glass moden, responsif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#0b1026;--bg2:#1a1f4d;--text:#f4f6ff;--muted:#b9c0e6;--glass:rgba(255,255,255,.10);--line:rgba(255,255,255,.28);--acc:#6c8cff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg1:#eef1ff;--bg2:#d9e0ff;--text:#10163a;--muted:#4a5390;--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.9)}}
+:root[data-theme="light"]{--bg1:#eef1ff;--bg2:#d9e0ff;--text:#10163a;--muted:#4a5390;--glass:rgba(255,255,255,.55);--line:rgba(255,255,255,.9)}
+:root[data-theme="dark"]{--bg1:#0b1026;--bg2:#1a1f4d;--text:#f4f6ff;--muted:#b9c0e6}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{font-family:"Poppins","Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 45%),radial-gradient(circle at 85% 80%,color-mix(in srgb,var(--acc) 30%,var(--bg2)),transparent 50%),linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden;transition:background .8s}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 40px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.35)}
+.float{position:fixed;font-size:30px;opacity:.5;pointer-events:none;animation:fl 9s ease-in-out infinite;z-index:0}
+@keyframes fl{50%{transform:translateY(-26px) rotate(14deg)}}
+header{position:relative;z-index:2;padding:22px 16px 0;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 10px;border-radius:99px}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand b{display:block;font-size:14px}.brand small{color:var(--muted);font-size:11px}
+h1{font-size:clamp(24px,5vw,44px);margin:18px 0 4px;letter-spacing:-.5px}
+h1 span{background:linear-gradient(90deg,var(--acc),#ff8ad6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:14px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:18px 4px 6px;justify-content:safe center;scrollbar-width:none}
+nav button{flex:none;border:1px solid var(--line);background:var(--glass);color:var(--text);padding:8px 14px;border-radius:99px;font:600 13px inherit;font-family:inherit;cursor:pointer;backdrop-filter:blur(10px);transition:.3s}
+nav button.on{background:var(--acc);color:#fff;transform:scale(1.06);box-shadow:0 6px 20px color-mix(in srgb,var(--acc) 60%,transparent)}
+.stage{position:relative;z-index:2;height:460px;perspective:1300px;touch-action:pan-y;cursor:grab;margin-top:6px;overflow:hidden}
+.stage:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:30px;width:0;height:0;transform-style:preserve-3d}
+.card{--c:#6c8cff;position:absolute;width:var(--w);height:400px;left:calc(var(--w)/-2);border-radius:28px;padding:20px;overflow:hidden;color:#fff;background:linear-gradient(155deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 55%,#000));border:1px solid rgba(255,255,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.5);user-select:none;-webkit-user-select:none;transition:filter .4s,opacity .4s;backface-visibility:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.35),transparent 40%,transparent 70%,rgba(255,255,255,.15));pointer-events:none}
+.card .ic{font-size:44px;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.card h3{font-size:24px;margin-top:8px;line-height:1.15;max-width:60%}
+.card p{font-size:12px;opacity:.9;margin-top:6px;max-width:55%}
+.card .no{position:absolute;right:16px;top:14px;font:800 30px inherit;opacity:.35;font-family:inherit}
+.card .stk{position:absolute;left:18px;bottom:16px;font-size:30px;animation:fl 5s ease-in-out infinite}
+.photo{position:absolute;bottom:0;right:-6px;height:66%;object-fit:contain;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.4));pointer-events:none}
+.card.profil .photo{right:50%;transform:translateX(50%);height:70%}
+.card.profil h3,.card.profil p{max-width:100%}
+.card.profil .stk{display:none}
+.panel{position:relative;z-index:2;max-width:760px;margin:6px auto 0;padding:22px;border-radius:26px;text-align:center}
+.panel h2{font-size:22px}
+.panel p{color:var(--muted);font-size:14px;margin:8px 0 14px;line-height:1.6}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.chips span{font-size:12px;padding:5px 12px;border-radius:99px;background:color-mix(in srgb,var(--acc) 25%,transparent);border:1px solid var(--line)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.open{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:99px;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 50%,#ff8ad6));color:#fff;font:700 14px inherit;font-family:inherit;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 24px color-mix(in srgb,var(--acc) 55%,transparent);transition:transform .25s}
+.open:hover{transform:translateY(-3px) scale(1.03)}
+.open.alt{background:var(--glass);border:1px solid var(--line);color:var(--text);box-shadow:none}
+.lock{font-size:12px;color:var(--muted);margin-top:14px}
+.arrows{display:flex;gap:12px;justify-content:center;margin:2px 0 14px;position:relative;z-index:2}
+.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--text);font-size:18px;cursor:pointer;backdrop-filter:blur(10px)}
+footer{position:relative;z-index:2;margin:30px auto 0;max-width:760px;padding:20px;text-align:center;border-radius:26px 26px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+footer img{width:54px;height:54px;object-fit:contain}
+footer b{font-size:15px}footer small{color:var(--muted)}
+.tools{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tools label,.tools button{font-size:11px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--text);cursor:pointer;font-family:inherit}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);padding:12px 20px;border-radius:99px;z-index:9;transition:.4s;font-size:13px;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media (max-width:600px){.stage{height:440px}.card{height:380px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<span class="float" style="left:6%;top:18%">📚</span><span class="float" style="right:8%;top:30%;animation-delay:-3s">✏️</span><span class="float" style="left:12%;bottom:14%;animation-delay:-5s">🎓</span><span class="float" style="right:12%;bottom:10%;animation-delay:-2s">🔬</span>
+
+<header>
+  <div class="brand glass"><img id="logoTop" alt="Logo sekolah"><div style="text-align:left"><b class="sch"></b><small class="kod"></small></div></div>
+  <h1>PdP Individu <span>Guru</span></h1>
+  <p class="sub"><span class="nm"></span> &middot; Guru <span class="mp"></span></p>
+  <nav id="nav" aria-label="Menu"></nav>
+</header>
+
+<div class="stage" id="stage" aria-label="Karusel menu, seret untuk memutar"><div class="ring" id="ring"></div></div>
+<div class="arrows"><button id="prev" aria-label="Sebelum">&#10094;</button><button id="next" aria-label="Seterusnya">&#10095;</button></div>
+
+<section class="panel glass" id="panel">
+  <h2 id="pT"></h2><p id="pD"></p><div class="chips" id="pC"></div>
+  <div class="btns" id="pB"></div>
+  <p class="lock">🔒 Dokumen sulit dan data murid hanya boleh dibuka oleh pengguna yang diberi kebenaran akses Google Drive.</p>
+</section>
+
+<footer class="glass">
+  <img id="logoFoot" alt="Logo sekolah">
+  <b class="nm"></b><small>Guru <span class="mp"></span> &middot; <span class="sch"></span> (<span class="kod"></span>)</small>
+  <small>&copy; <span id="yr"></span> &middot; PdP Individu Guru</small>
+  <div class="tools"><label>📷 Tukar gambar guru<input type="file" accept="image/*" id="upP" hidden></label><label>🏫 Tukar logo<input type="file" accept="image/*" id="upL" hidden></label><button id="theme">🌓 Tema</button></div>
+</footer>
+<div id="toast" class="glass"></div>
+
+<script>
+// ====== TETAPAN: ganti nilai di bawah ======
+const CONFIG={
+  nama:"NAMA PENUH GURU", panggilan:"NAMA PANGGILAN", mp:"MATA PELAJARAN",
+  sekolah:"NAMA SEKOLAH", kod:"KOD SEKOLAH",
+  gambarGuru:"", // URL / data URI PNG lutsinar (tanpa latar). Kosong = avatar contoh
+  logo:"",       // URL / data URI logo sekolah
+  pautan:{dskp:"DSKP LINK",rpt:"RPT LINK",rph:"RPH LINK",jadual:"Jadual LINK",kelas:"Senarai Kelas LINK",hasil:"Hasil Kerja LINK",taksir:"Pentaksiran LINK",analisis:"Analisis LINK",profil:"Profil Lengkap LINK"}
+};
+const L=CONFIG.pautan;
+const MENU=[
+ {k:"profil",t:"Profil Guru",i:"👩‍🏫",c:"#6c5ce7",d:"Maklumat peribadi, kelayakan, pengalaman dan sumbangan guru.",ch:["Biodata","Kelayakan","Pengalaman"],b:[["Buka Profil Lengkap",L.profil]]},
+ {k:"dskp",t:"DSKP",i:"📘",c:"#0984e3",d:"Dokumen Standard Kurikulum dan Pentaksiran bagi mata pelajaran.",ch:["Standard Kandungan","Standard Pembelajaran"],b:[["Buka DSKP",L.dskp]]},
+ {k:"rpt",t:"RPT",i:"🗓️",c:"#00b894",d:"Rancangan Pelajaran Tahunan yang disusun mengikut minggu persekolahan.",ch:["Tahunan","Mingguan"],b:[["Buka RPT",L.rpt]]},
+ {k:"rph",t:"RPH",i:"📝",c:"#e17055",d:"Rancangan Pelajaran Harian lengkap dengan objektif, aktiviti dan refleksi.",ch:["Objektif","Aktiviti","Refleksi"],b:[["Buka RPH",L.rph]]},
+ {k:"jadual",t:"Jadual Kelas",i:"⏰",c:"#fd79a8",d:"Jadual waktu mengajar mingguan dan penggunaan bilik darjah.",ch:["Waktu","Kelas"],b:[["Buka Jadual",L.jadual]]},
+ {k:"kelas",t:"Senarai Kelas dan Murid",i:"👥",c:"#8e44ad",d:"Senarai kelas dan nama murid. Akses terhad kepada pengguna dibenarkan.",ch:["Kelas","Murid","Terhad"],b:[["Buka Senarai",L.kelas]]},
+ {k:"hasil",t:"Hasil Kerja Murid",i:"🎨",c:"#f39c12",d:"Koleksi hasil kerja, projek dan portfolio murid.",ch:["Projek","Portfolio"],b:[["Buka Hasil Kerja",L.hasil]]},
+ {k:"taksir",t:"Pentaksiran",i:"📊",c:"#e84393",d:"Instrumen pentaksiran, rekod prestasi dan analisis keputusan murid.",ch:["Ujian","Rekod","Analisis"],b:[["Buka Pentaksiran",L.taksir],["Buka Analisis",L.analisis,1]]}
+];
+const STK=["⭐","🍎","✏️","🧪","🎯","💡","🖍️","🏆"];
+const $=s=>document.querySelector(s),N=MENU.length,A=360/N;
+const av=(skin)=>"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260"><path d="M20 260c0-60 35-90 80-90s80 30 80 90z" fill="#ffd166"/><circle cx="100" cy="85" r="52" fill="${skin}"/><path d="M45 85c0-60 110-60 110 0 0-30-25-45-55-45S45 55 45 85z" fill="#3a2a20"/></svg>`);
+const logoSvg="data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 6l38 14v30c0 24-16 38-38 44C28 88 12 74 12 50V20z" fill="#f1c40f" stroke="#1b2a6b" stroke-width="5"/><text x="50" y="62" font-size="34" text-anchor="middle">📖</text></svg>`);
+let store={};try{store=JSON.parse(localStorage.getItem("pdp")||"{}")}catch(e){}
+let photo=store.p||CONFIG.gambarGuru||av("#f2c6a0"),logo=store.l||CONFIG.logo||logoSvg;
+function fill(){
+ document.querySelectorAll(".nm").forEach(e=>e.textContent=CONFIG.nama+" ("+CONFIG.panggilan+")");
+ document.querySelectorAll(".mp").forEach(e=>e.textContent=CONFIG.mp);
+ document.querySelectorAll(".sch").forEach(e=>e.textContent=CONFIG.sekolah);
+ document.querySelectorAll(".kod").forEach(e=>e.textContent=CONFIG.kod);
+ $("#logoTop").src=logo;$("#logoFoot").src=logo;
+ document.querySelectorAll(".photo").forEach(e=>e.src=photo);
+}
+$("#yr").textContent=new Date().getFullYear();
+const ring=$("#ring"),nav=$("#nav");
+function width(){return Math.min(300,innerWidth*.7)}
+MENU.forEach((m,i)=>{
+ const c=document.createElement("div");c.className="card "+m.k;c.style.setProperty("--c",m.c);
+ c.innerHTML=`<span class="no">0${i+1}</span><span class="ic">${m.i}</span><h3>${m.t}</h3><p>${m.d.split(".")[0]}.</p><span class="stk">${STK[i]}</span><img class="photo" alt="Foto guru" draggable="false">`;
+ c.dataset.i=i;ring.appendChild(c);
+ const b=document.createElement("button");b.textContent=m.i+" "+m.t;b.onclick=()=>go(i);nav.appendChild(b);
+});
+let rot=0,cur=-1;
+function layout(){
+ const w=width();document.documentElement.style.setProperty("--w",w+"px");
+ const r=Math.round((w/2+14)/Math.tan(Math.PI/N));
+ ring.style.transform=`translateZ(${-r}px) rotateY(${rot}deg)`;
+ [...ring.children].forEach((c,i)=>{c.style.transform=`rotateY(${i*A}deg) translateZ(${r}px)`});
+ const a=((Math.round(-rot/A)%N)+N)%N;
+ [...ring.children].forEach((c,i)=>{const d=Math.min((i-a+N)%N,(a-i+N)%N);c.style.filter=d?"brightness(.6) saturate(.8)":"none";c.style.opacity=d>2?.5:1});
+ if(a!==cur){cur=a;panel(a)}
+}
+function panel(i){
+ const m=MENU[i];document.documentElement.style.setProperty("--acc",m.c);
+ $("#pT").textContent=m.i+" "+m.t;$("#pD").textContent=m.d;
+ $("#pC").innerHTML=m.ch.map(x=>`<span>${x}</span>`).join("");
+ $("#pB").innerHTML="";
+ m.b.forEach(([t,u,alt])=>{const a=document.createElement("a");a.className="open"+(alt?" alt":"");a.textContent="↗ "+t;
+  if(/^https?:\/\//.test(u)){a.href=u;a.target="_blank";a.rel="noopener noreferrer"}else{a.href="#";a.onclick=e=>{e.preventDefault();toast("Pautan belum ditetapkan. Ganti dalam TETAPAN fail.")}}
+  $("#pB").appendChild(a)});
+ [...nav.children].forEach((b,j)=>b.classList.toggle("on",j===i));
+ nav.children[i].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+}
+function go(i){let t=-i*A,d=((t-rot)%360+540)%360-180;spin(rot+d)}
+function spin(t){t=Math.round(t/A)*A;const s=rot,st=performance.now();(function f(n){const p=Math.min((n-st)/600,1),e=1-Math.pow(1-p,3);rot=s+(t-s)*e;layout();if(p<1)requestAnimationFrame(f)})(st)}
+const stage=$("#stage");let dn=false,x0=0,r0=0,mv=0;
+stage.addEventListener("pointerdown",e=>{dn=true;x0=e.clientX;r0=rot;mv=0});
+addEventListener("pointermove",e=>{if(!dn)return;mv=Math.max(mv,Math.abs(e.clientX-x0));rot=r0+(e.clientX-x0)*.35;layout()});
+addEventListener("pointerup",e=>{if(!dn)return;dn=false;if(mv<6){const c=e.target.closest&&e.target.closest(".card");if(c)return go(+c.dataset.i)}spin(rot)});
+$("#prev").onclick=()=>spin(rot+A);$("#next").onclick=()=>spin(rot-A);
+addEventListener("keydown",e=>{if(e.key==="ArrowLeft")spin(rot+A);if(e.key==="ArrowRight")spin(rot-A)});
+addEventListener("resize",layout);
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2800)}
+function up(id,key){$(id).onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(key==="p")photo=r.result;else logo=r.result;store[key]=r.result;try{localStorage.setItem("pdp",JSON.stringify(store))}catch(x){toast("Gambar terlalu besar untuk disimpan; tetapkan dalam CONFIG.")}fill()};r.readAsDataURL(f)}}
+up("#upP","p");up("#upL","l");
+$("#theme").onclick=()=>{const d=document.documentElement,dark=matchMedia("(prefers-color-scheme:dark)").matches;const c=d.dataset.theme||(dark?"dark":"light");d.dataset.theme=c==="dark"?"light":"dark"};
+fill();layout();
+</script>
+</body>
+</html>
